@@ -92,3 +92,26 @@ body {
 .rise {
   animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+
+/* ---- Impresión del informe premium ---- */
+@media print {
+  body {
+    background: white !important;
+    background-image: none !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border-color: #e5e5e5 !important;
+    backdrop-filter: none !important;
+  }
+  .rise {
+    animation: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  a[href]::after {
+    content: "" !important;
+  }
+}
