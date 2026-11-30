@@ -37,8 +37,11 @@ export default function Home() {
           <Link href="/guias" className="btn-ghost">
             Guías
           </Link>
-          <a href="#encuesta" className="btn-ghost hidden sm:inline-flex">
-            Empezar evaluación
+          <Link href="/premium" className="btn-ghost hidden sm:inline-flex">
+            Evaluación completa
+          </Link>
+          <a href="#encuesta" className="btn-primary !px-4 !py-2.5 text-sm">
+            Empezar
           </a>
         </nav>
       </header>
@@ -132,12 +135,42 @@ export default function Home() {
 
       <section id="encuesta" className="mt-24 scroll-mt-8">
         <div className="mb-8 max-w-2xl">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-brand-900">Evaluación breve</h2>
-          <p className="mt-2 text-ink/70">
-            Responde con la mayor sinceridad posible. Si no estás seguro de algo, elige la opción que más se acerque.
-          </p>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-brand-900">Elige cómo evaluar a tu mascota</h2>
+          <p className="mt-2 text-ink/70">Las dos opciones usan las mismas reglas de seguridad; la diferencia es cuánto detalle recibes.</p>
         </div>
-        <SurveyForm />
+
+        <div className="mb-8 grid gap-4 md:grid-cols-2">
+          <a href="#formulario" className="card group flex flex-col border-brand-400 p-6 ring-2 ring-brand-200 transition hover:-translate-y-0.5">
+            <div className="flex items-center justify-between">
+              <span className="rounded-full bg-brand-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Rápida</span>
+              <span className="text-xs font-semibold text-ink/50">Gratis · 2 min</span>
+            </div>
+            <h3 className="font-display mt-4 text-2xl font-semibold text-brand-900">¿Debo ir al veterinario?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink/70">
+              Síntomas, cómo se ve y una foto. Te decimos si es emergencia, consulta pronto u observar en casa, con cuidados y señales de alarma.
+            </p>
+            <span className="mt-auto pt-5 text-sm font-semibold text-brand-700">Empezar aquí abajo ↓</span>
+          </a>
+
+          <Link href="/premium" className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:border-brand-300">
+            <div className="flex items-center justify-between">
+              <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">Completa · Beta</span>
+              <span className="text-xs font-semibold text-ink/50">5–8 min · acceso con código</span>
+            </div>
+            <h3 className="font-display mt-4 text-2xl font-semibold text-brand-900">Llega a la consulta con todo listo</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink/70">
+              Historia clínica guiada (antecedentes, síntomas por sistema, signos en casa), hasta 4 fotos, posibilidades a considerar, exámenes que suelen pedirse, plan por días y nota para el veterinario en PDF.
+            </p>
+            <span className="mt-auto pt-5 text-sm font-semibold text-brand-700 group-hover:underline">Ir a la evaluación completa →</span>
+          </Link>
+        </div>
+
+        <div id="formulario" className="scroll-mt-8">
+          <p className="mb-4 text-sm text-ink/60">
+            <strong className="text-ink/80">Evaluación rápida.</strong> Responde con la mayor sinceridad posible; si no estás seguro de algo, elige la opción que más se acerque.
+          </p>
+          <SurveyForm />
+        </div>
       </section>
 
       <SiteFooter />
