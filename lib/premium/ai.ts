@@ -3,6 +3,8 @@
  *  - Preferido: Anthropic (Claude con visión), si existe ANTHROPIC_API_KEY.
  *  - Alternativa: NVIDIA NIM (compatible OpenAI), con NVIDIA_API_KEY.
  */
+import { nvidiaChatWithFallback, type ChatContent } from "@/lib/nvidia";
+
 export type ImagePart = { mediaType: "image/jpeg" | "image/png" | "image/webp"; data: string };
 
 function parseDataUrl(u: string): ImagePart | null {
@@ -44,31 +46,17 @@ export async function askPremiumModel(system: string, text: string, photoDataUrl
     return { text: data.content.filter((b) => b.type === "text").map((b) => b.text ?? "").join("\n"), model };
   }
 
-  const model = process.env.PREMIUM_NVIDIA_MODEL || process.env.NVIDIA_MODEL || "google/gemma-4-31b-it";
-  const content: unknown[] = [];
+  const content: ChatContent[] = [];
   images.forEach((img, i) => {
     content.push({ type: "text", text: `Foto ${i + 1}:` });
     content.push({ type: "image_url", image_url: { url: `data:${img.mediaType};base64,${img.data}` } });
   });
   content.push({ type: "text", text });
-  const res = await fetch(process.env.NVIDIA_API_URL || "https://integrate.api.nvidia.com/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      model,
-      max_tokens: 4000,
-      temperature: 0.2,
-      stream: false,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content },
-      ],
-    }),
-    signal: AbortSignal.timeout(110_000),
+  return nvidiaChatWithFallback({
+    model: process.env.PREMIUM_NVIDIA_MODEL || undefined,
+    system,
+    content,
+    maxTokens: 6000,
+    timeoutMs: 110_000,
   });
-  if (!res.ok) throw new Error(`NVIDIA ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-  const out = data.choices?.[0]?.message?.content;
-  if (!out) throw new Error("Respuesta vacía del modelo");
-  return { text: out, model };
 }

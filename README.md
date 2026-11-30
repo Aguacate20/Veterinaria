@@ -8,7 +8,7 @@ Página web profesional donde dueños de perros y gatos responden una encuesta b
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v4**
-- **NVIDIA NIM** (API compatible con OpenAI, sin SDK) — modelo con visión `google/gemma-4-31b-it`, endpoint gratuito (40 RPM / 10.000 req/día)
+- **NVIDIA NIM** (API compatible con OpenAI, sin SDK) — modelo con visión `nvidia/nemotron-3.5-super-vl-120b-a12b` con razonamiento desactivado (elegido tras comparar con casos reales; respaldo `nemotron-3-nano-omni`), endpoint gratuito (40 RPM / 10.000 req/día)
 - **Zod** para validar la encuesta y la respuesta del modelo
 - Despliegue en **Vercel**
 
@@ -34,7 +34,7 @@ npm run dev                  # http://localhost:3000
 2. En [vercel.com/new](https://vercel.com/new) importa el repo (Vercel detecta Next.js automáticamente).
 3. En **Environment Variables** agrega:
    - `NVIDIA_API_KEY` → tu clave gratuita de https://build.nvidia.com
-   - `NVIDIA_MODEL` → `google/gemma-4-31b-it` (opcional)
+   - `NVIDIA_MODEL` → `nvidia/nemotron-3.5-super-vl-120b-a12b` (opcional)
 4. Deploy. Cada `git push` a `main` redespliega automáticamente.
 
 ## Estructura

@@ -6,16 +6,10 @@ import { applyPremiumRedFlags, detectPremiumRedFlags } from "@/lib/premium/redfl
 import { askPremiumModel, providerName } from "@/lib/premium/ai";
 import { PREMIUM_COOKIE, isAuthorized } from "@/lib/premium/access";
 import { checkLimits, clientIp } from "@/lib/ratelimit";
+import { extractJson } from "@/lib/extractJson";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
-
-function extractJson(text: string): unknown {
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start === -1 || end === -1) throw new Error("La respuesta del modelo no contiene JSON");
-  return JSON.parse(text.slice(start, end + 1));
-}
 
 export async function POST(req: Request) {
   const jar = await cookies();
