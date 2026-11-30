@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { TriageResult } from "@/lib/schema";
 
 const LEVELS = {
@@ -96,6 +97,23 @@ export default function ResultCard({ data, species, name, onReset }: Props) {
         <Section title="Para contarle al veterinario" icon="📋" className="md:col-span-2">
           <List items={result.questionsForVet} />
         </Section>
+      </div>
+
+      <div className="card relative overflow-hidden border-brand-200 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-8">
+        <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-brand-100/70 blur-2xl" />
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-600">¿Necesitas más profundidad?</p>
+            <h4 className="font-display mt-1 text-2xl font-semibold text-brand-900">Evaluación completa</h4>
+            <p className="mt-2 text-sm leading-relaxed text-ink/70">
+              Una historia clínica guiada como la que te haría el veterinario (antecedentes, síntomas por sistema, signos en casa y hasta 4 fotos) y un informe detallado con las posibilidades a considerar, los exámenes que suelen pedirse, un plan por días y una nota lista para llevar a la consulta.
+            </p>
+          </div>
+          <Link href="/premium" className="btn-primary shrink-0">
+            Hacer la evaluación completa
+          </Link>
+        </div>
+        <p className="mt-3 text-xs text-ink/50">En fase de pruebas · acceso con código</p>
       </div>
 
       <div className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
